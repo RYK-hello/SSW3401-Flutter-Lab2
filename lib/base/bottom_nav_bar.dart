@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
+import '../screens/search_screen.dart';
+import '../screens/ticket_screen.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({super.key});
@@ -14,8 +16,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
   final List<Widget> appScreens = const [
     HomeScreen(),
-    Center(child: Text("Search")),
-    Center(child: Text("Tickets")),
+    SearchScreen(),
+    TicketScreen(),
     Center(child: Text("Profile")),
   ];
 

@@ -1,6 +1,12 @@
 
 import 'package:flutter/material.dart';
 import '../utils/app_styles.dart';
+import '../widgets/search_box.dart';
+import '../widgets/app_double_text.dart';
+import '../widgets/ticket_view.dart';
+import '../utils/all_json.dart';
+import '../utils/app_routes.dart';
+import '../widgets/hotel_view.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -44,13 +50,69 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Search icon"),
-                  Text("Empty space"),
-                ],
+              const SizedBox(height: 20),
+              const SearchBox(),
+              const SizedBox(height: 30),
+
+
+              const SizedBox(height: 30),
+
+              AppDoubleText(
+                bigText: 'Upcoming Flights',
+                smallText: 'View all',
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.allTickets,
+                  );
+                },
               ),
+
+              const SizedBox(height: 15),
+
+
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: ticketList.map((ticket) {
+                    return Container(
+                      width: 300,
+                      margin: const EdgeInsets.only(right: 15),
+                      child: TicketView(ticket: ticket),
+                    );
+                  }).toList(),
+                ),
+              ),
+
+
+              const SizedBox(height: 30),
+
+
+              AppDoubleText(
+                bigText: 'Hotels',
+                smallText: 'View all',
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.allHotels,
+                  );
+                },
+              ),
+
+
+              const SizedBox(height: 15),
+
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: hotelList.map((hotel) {
+                    return HotelView(hotel: hotel);
+                  }).toList(),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
             ],
           ),
         ),
